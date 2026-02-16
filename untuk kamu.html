@@ -1,0 +1,188 @@
+# untuk-kamu<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu 🌙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background: radial-gradient(circle at top, #1a1a2e, #0f0f1a, #000);
+    color:white;
+}
+
+/* Bintang */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+.container{
+    width:90%;
+    max-width:750px;
+    padding:30px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 40px rgba(255,255,255,0.2);
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.text-line{
+    opacity:0;
+    transform:translateY(20px);
+    margin-bottom:12px;
+    line-height:1.6;
+    font-size:17px;
+}
+
+button{
+    margin:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4da6;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:white;
+    color:#ff4da6;
+    position:relative;
+}
+
+.fade-in{
+    animation:fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Firework */
+.firework{
+    position:absolute;
+    font-size:24px;
+    animation:boom 1s ease forwards;
+}
+
+@keyframes boom{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(3);opacity:0;}
+}
+
+/* Responsive */
+@media(max-width:480px){
+    h1{font-size:22px;}
+    .text-line{font-size:15px;}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f5bfa9d5b.mp3?filename=romantic-piano-110624.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <h1>Untuk Kamu 🌙💖</h1>
+
+    <div class="text-line">Di bawah langit malam yang sunyi ini...</div>
+    <div class="text-line">aku akhirnya memberanikan diri untuk jujur pada perasaanku.</div>
+    <div class="text-line">Sejak pertama kali aku mengenalmu,</div>
+    <div class="text-line">ada sesuatu yang perlahan tumbuh tanpa aku sadari.</div>
+    <div class="text-line">Senyummu sederhana, tapi mampu mengubah hariku.</div>
+    <div class="text-line">Caramu berbicara selalu terasa hangat dan berbeda.</div>
+    <div class="text-line">Aku nyaman… lebih dari yang bisa aku jelaskan.</div>
+    <div class="text-line">Dan malam ini, aku tidak ingin lagi memendamnya.</div>
+    <div class="text-line">Aku suka kamu. Bukan sekadar kagum.</div>
+    <div class="text-line">Tapi suka yang membuatku ingin berjalan lebih jauh bersamamu.</div>
+    <div class="text-line">Maukah kamu menjadi bagian dari cerita indah yang ingin aku mulai? 💕</div>
+
+    <br>
+    <button id="yes">💘 Terima</button>
+    <button id="no">Tolak 🙈</button>
+</div>
+
+<script>
+// Bintang background
+for(let i=0;i<80;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(star);
+}
+
+// Cinematic teks muncul satu per satu
+const lines=document.querySelectorAll(".text-line");
+lines.forEach((line,index)=>{
+    setTimeout(()=>{
+        line.classList.add("fade-in");
+    }, index*2000);
+});
+
+// Tombol tolak kabur
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*80+"%";
+    noBtn.style.top=Math.random()*80+"%";
+});
+
+// Firework saat diterima
+const yesBtn=document.getElementById("yes");
+yesBtn.addEventListener("click",()=>{
+    alert("Sekarang cerita kita dimulai 🌙💖");
+    for(let i=0;i<40;i++){
+        const fire=document.createElement("div");
+        fire.className="firework";
+        fire.innerHTML="✨";
+        fire.style.left=Math.random()*100+"vw";
+        fire.style.top=Math.random()*100+"vh";
+        document.body.appendChild(fire);
+        setTimeout(()=>{fire.remove();},1000);
+    }
+});
+</script>
+
+</body>
+  </html>
